@@ -923,6 +923,58 @@
                     adminDashboardView.classList.remove('hidden');
                     adminLogoutBtn.classList.remove('hidden');
                     listenToRegistrations();
+                    
+                    const settingsRef = doc(db, "settings", "academy");
+
+onSnapshot(settingsRef, (snap) => {
+  if (!snap.exists()) return;
+  const d = snap.data();
+
+  document.querySelectorAll('[data-site="phone"]').forEach(el => { if (d.phone) el.textContent = d.phone; });
+  document.querySelectorAll('[data-site="email"]').forEach(el => { if (d.email) el.textContent = d.email; });
+  document.querySelectorAll('[data-site="address"]').forEach(el => { if (d.address) el.textContent = d.address; });
+  document.querySelectorAll('[data-site="schedule"]').forEach(el => { if (d.schedule) el.textContent = d.schedule; });
+
+  if (d.whatsapp) {
+    document.querySelectorAll('[data-site="whatsapp-link"]').forEach(el => {
+      el.href = `https://wa.me/${d.whatsapp.replace(/\D/g, "")}`;
+    });
+  }
+
+  const p = document.getElementById("adm-phone");
+  const w = document.getElementById("adm-whatsapp");
+  const e = document.getElementById("adm-email");
+  const a = document.getElementById("adm-address");
+  const s = document.getElementById("adm-schedule");
+  if (p) p.value = d.phone || "";
+  if (w) w.value = d.whatsapp || "";
+  if (e) e.value = d.email || "";
+  if (a) a.value = d.address || "";
+  if (s) s.value = d.schedule || "";
+});
+
+document.getElementById("save-settings-btn")?.addEventListener("click", async () => {
+  const statusEl = document.getElementById("settings-status");
+  if (!auth?.currentUser) {
+    if (statusEl) statusEl.textContent = "خاصك تسجل الدخول كـ Admin أولاً.";
+    return;
+  }
+
+  try {
+    await setDoc(settingsRef, {
+      phone: document.getElementById("adm-phone")?.value.trim() || "",
+      whatsapp: document.getElementById("adm-whatsapp")?.value.trim() || "",
+      email: document.getElementById("adm-email")?.value.trim() || "",
+      address: document.getElementById("adm-address")?.value.trim() || "",
+      schedule: document.getElementById("adm-schedule")?.value.trim() || "",
+      updatedAt: Date.now()
+    }, { merge: true });
+
+    if (statusEl) statusEl.textContent = "تحفظات الإعدادات وتبدلات عند الجميع.";
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "وقع خطأ: " + err.message;
+  }
+});
                 } else {
                     adminLoginView.classList.remove('hidden');
                     adminDashboardView.classList.add('hidden');
