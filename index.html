@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darouich Football Academy | Formons les Champions de Demain</title>
+    
+    <!-- Google Fonts: Oswald (Headings), Plus Jakarta Sans (Body), Cairo (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#030816',
+                            900: '#050E26',
+                            800: '#0A1635',
+                            700: '#10204A',
+                            600: '#182D66',
+                        },
+                        gold: {
+                            300: '#FBE592',
+                            400: '#F5D061',
+                            500: '#D4AF37',
+                            600: '#B59024',
+                            700: '#8A6B15',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #F5D061 0%, #D4AF37 50%, #B59024 100%)',
+                        'navy-gradient': 'linear-gradient(180deg, #050E26 0%, #0A1635 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050E26;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        
+        [dir="rtl"] {
+            font-family: 'Cairo', sans-serif !important;
+        }
+        [dir="rtl"] .font-heading {
+            font-family: 'Cairo', sans-serif !important;
+            letter-spacing: 0 !important;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FBE592 0%, #D4AF37 55%, #B59024 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #F5D061 0%, #D4AF37 50%, #B59024 100%);
+            color: #050E26;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 208, 97, 0.45);
+            filter: brightness(1.05);
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.35s ease;
+        }
+
+        .gold-border-glow:hover {
+            border-color: rgba(245, 208, 97, 0.8);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.25);
+            transform: translateY(-4px);
+        }
+
+        .hero-bg {
+            background: 
+                linear-gradient(135deg, rgba(5, 14, 38, 0.92) 0%, rgba(10, 22, 53, 0.80) 50%, rgba(5, 14, 38, 0.95) 100%),
+                radial-gradient(circle at 75% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                url('https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+
+        .nav-scrolled {
+            background: rgba(5, 14, 38, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-show {
+            animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .pitch-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-gold-500 selection:text-navy-900">
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 bg-navy-900/70 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                
+                <!-- Brand Logo Crest (Synced Globally via .academy-logo-container) -->
+                <a href="#accueil" class="flex items-center gap-3 group">
+                    <div class="academy-logo-container relative w-12 h-12 flex items-center justify-center rounded-xl bg-navy-950 border border-gold-500/70 shadow-lg group-hover:border-gold-400 transition-all overflow-hidden p-1">
+                        <!-- Fallback SVG Shield (Replaced dynamically if Firebase logoUrl exists) -->
+                        <svg viewBox="0 0 120 130" class="w-full h-full object-contain" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="crestGoldNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FBE592"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#8A6B15"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M60 6L106 24V64C106 92 84 114 60 124C36 114 14 92 14 64V24L60 6Z" fill="#050E26" stroke="url(#crestGoldNav)" stroke-width="6"/>
+                            <path d="M60 20L62 25L67 25L63 28L64 33L60 30L56 33L57 28L53 25L58 25L60 20Z" fill="url(#crestGoldNav)"/>
+                            <text x="60" y="64" text-anchor="middle" fill="url(#crestGoldNav)" font-family="Oswald, sans-serif" font-weight="700" font-size="30" letter-spacing="1.5">DA</text>
+                            <circle cx="60" cy="88" r="10" fill="#0A1635" stroke="url(#crestGoldNav)" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading text-lg sm:text-xl font-bold tracking-wider text-gold-gradient leading-none">DAROUICH</span>
+                        <span class="text-[10px] sm:text-xs font-semibold tracking-[0.2em] text-gray-300 uppercase mt-0.5">Football Academy</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#accueil" data-i18n="nav_home" class="text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors">Accueil</a>
+                    <a href="#apropos" data-i18n="nav_about" class="text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors">À Propos</a>
+                    <a href="#categories" data-i18n="nav_categories" class="text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors">Catégories d'Âge</a>
+                    <a href="#programmes" data-i18n="nav_schedule" class="text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors">Programmes</a>
+                    <a href="#inscription" data-i18n="nav_register" class="text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors">Inscription</a>
+                </nav>
+
+                <!-- Right Actions: Language Switcher + CTA -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <button id="langToggle" class="px-3 py-1.5 rounded-lg border border-gold-500/40 text-xs font-bold text-gold-400 hover:bg-gold-500/10 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="langLabel">AR</span>
+                    </button>
+                    <a href="#inscription" data-i18n="btn_enroll_nav" class="btn-gold px-5 py-2.5 rounded-lg font-bold text-sm uppercase tracking-wider">
+                        S'inscrire
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex lg:hidden items-center gap-3">
+                    <button id="langToggleMobile" class="sm:hidden px-2.5 py-1.5 rounded-lg border border-gold-500/40 text-xs font-bold text-gold-400">
+                        <span id="langLabelMobile">AR</span>
+                    </button>
+                    <button id="mobileMenuBtn" class="p-2 rounded-lg text-gold-400 hover:bg-navy-800 transition-colors" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-navy-900 border-b border-gold-500/30 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+            <a href="#accueil" data-i18n="nav_home" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-gray-200 hover:bg-navy-800 hover:text-gold-400">Accueil</a>
+            <a href="#apropos" data-i18n="nav_about" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-gray-200 hover:bg-navy-800 hover:text-gold-400">À Propos</a>
+            <a href="#categories" data-i18n="nav_categories" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-gray-200 hover:bg-navy-800 hover:text-gold-400">Catégories d'Âge</a>
+            <a href="#programmes" data-i18n="nav_schedule" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-gray-200 hover:bg-navy-800 hover:text-gold-400">Programmes</a>
+            <a href="#inscription" data-i18n="btn_enroll_nav" class="mobile-link btn-gold block text-center mt-4 px-5 py-3 rounded-lg font-bold text-sm uppercase tracking-wider">S'inscrire</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="accueil" class="hero-bg relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+        <div class="absolute top-1/4 right-10 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-start">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/40 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        <span data-i18n="hero_badge" class="text-xs sm:text-sm font-semibold tracking-wider text-gold-300 uppercase">Casablanca, Maroc • Fondée en 2024</span>
+                    </div>
+
+                    <h1 data-i18n="hero_title" class="font-heading text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[1.08] mb-6">
+                        Formons les <span class="text-gold-gradient">Champions</span> de Demain
+                    </h1>
+
+                    <p data-i18n="hero_subtitle" class="text-base sm:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+                        Académie de football pour les jeunes talents de 4 à 16 ans — Discipline, Passion et Excellence depuis 2024.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#inscription" data-i18n="hero_cta1" class="btn-gold w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2">
+                            <span>Rejoindre l'Académie</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#categories" data-i18n="hero_cta2" class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-sm sm:text-base uppercase tracking-wider border border-gold-500/50 text-white hover:bg-gold-500/10 hover:border-gold-400 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-gold-400"></i>
+                            <span>Découvrir nos Catégories</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Emblem Showcase Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 sm:w-80 lg:w-96 aspect-square flex items-center justify-center">
+                        <div class="absolute inset-0 rounded-full border border-gold-500/20 animate-[spin_25s_linear_infinite]"></div>
+                        <div class="absolute inset-4 rounded-full border border-dashed border-gold-400/30 animate-[spin_20s_linear_infinite_reverse]"></div>
+                        
+                        <div class="relative z-10 w-64 sm:w-72 h-72 sm:h-80 rounded-3xl bg-gradient-to-b from-navy-900/95 to-navy-950/95 border border-gold-500/60 shadow-[0_0_60px_rgba(212,175,55,0.22)] flex flex-col items-center justify-center p-6 text-center backdrop-blur-sm">
+                            <div class="academy-logo-container w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center mb-2 overflow-hidden rounded-2xl">
+                                <svg viewBox="0 0 200 220" class="w-full h-full object-contain drop-shadow-[0_0_20px_rgba(245,208,97,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="heroGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FBE592"/>
+                                            <stop offset="50%" stop-color="#D4AF37"/>
+                                            <stop offset="100%" stop-color="#8A6B15"/>
+                                        </linearGradient>
+                                        <linearGradient id="heroNavy" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#0A1635"/>
+                                            <stop offset="100%" stop-color="#030816"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M100 10L174 36V102C174 148 139 186 100 204C61 186 26 148 26 102V36L100 10Z" fill="url(#heroNavy)" stroke="url(#heroGold)" stroke-width="6"/>
+                                    <path d="M100 20L164 43V100C164 141 133 175 100 191C67 175 36 141 36 100V43L100 20Z" stroke="url(#heroGold)" stroke-width="2" stroke-opacity="0.7"/>
+                                    <text x="100" y="88" text-anchor="middle" fill="url(#heroGold)" font-family="Oswald, sans-serif" font-weight="700" font-size="25" letter-spacing="1.5">DAROUICH</text>
+                                    <text x="100" y="106" text-anchor="middle" fill="#FBE592" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.2" letter-spacing="1.4">FOOTBALL ACADEMY</text>
+                                    <circle cx="100" cy="148" r="14" fill="#050E26" stroke="url(#heroGold)" stroke-width="2.5"/>
+                                    <path d="M100 138L106 145L100 152L94 145L100 138Z" fill="url(#heroGold)"/>
+                                    <text x="100" y="182" text-anchor="middle" fill="url(#heroGold)" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="2">2024</text>
+                                </svg>
+                            </div>
+                            <div class="text-xs font-bold tracking-[0.25em] text-gold-400 uppercase mt-1">L'Esprit du Lion</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STATS BAR -->
+    <section class="relative z-20 -mt-8 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-navy-800 border border-gold-500/30 rounded-2xl shadow-2xl p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center divide-y sm:divide-y-0 lg:divide-x divide-gold-500/20">
+            <div class="pt-2 sm:pt-0">
+                <div class="font-heading text-3xl sm:text-4xl font-bold text-gold-gradient mb-1">4 - 16</div>
+                <div data-i18n="stat_age" class="text-xs sm:text-sm font-medium text-gray-300 uppercase tracking-wider">Ans (U7 à U17)</div>
+            </div>
+            <div class="pt-4 sm:pt-0">
+                <div class="font-heading text-3xl sm:text-4xl font-bold text-gold-gradient mb-1">2024</div>
+                <div data-i18n="stat_year" class="text-xs sm:text-sm font-medium text-gray-300 uppercase tracking-wider">Année de Création</div>
+            </div>
+            <div class="pt-4 sm:pt-0">
+                <div class="font-heading text-3xl sm:text-4xl font-bold text-gold-gradient mb-1">100%</div>
+                <div data-i18n="stat_coach" class="text-xs sm:text-sm font-medium text-gray-300 uppercase tracking-wider">Coachs Certifiés</div>
+            </div>
+            <div class="pt-4 sm:pt-0">
+                <div class="font-heading text-3xl sm:text-4xl font-bold text-gold-gradient mb-1">PRO</div>
+                <div data-i18n="stat_training" class="text-xs sm:text-sm font-medium text-gray-300 uppercase tracking-wider">Entraînements Modernes</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. À PROPOS SECTION -->
+    <section id="apropos" class="py-20 sm:py-28 bg-navy-900 pitch-pattern relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span data-i18n="about_tag" class="text-gold-400 font-bold text-xs sm:text-sm uppercase tracking-[0.25em]">Notre Identité</span>
+                <h2 data-i18n="about_title" class="font-heading text-3xl sm:text-5xl font-bold uppercase mt-2 mb-5">
+                    La Mentalité du <span class="text-gold-gradient">Lion</span>
+                </h2>
+                <p data-i18n="about_desc" class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                    Fondée en 2024 à Casablanca, la Darouich Football Academy a pour mission d'offrir un encadrement sportif et éducatif d'excellence aux jeunes joueurs de 4 à 16 ans. Nous développons non seulement des footballeurs techniques et intelligents, mais aussi des jeunes citoyens exemplaires.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="gold-border-glow bg-navy-800/80 rounded-2xl p-7 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-xl bg-navy-900 border border-gold-500/40 flex items-center justify-center text-gold-400 text-2xl mb-5">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 data-i18n="val1_title" class="font-heading text-xl font-bold uppercase text-white mb-2">Respect</h3>
+                    <p data-i18n="val1_desc" class="text-sm text-gray-400">Envers les coéquipiers, les coachs, les arbitres et les adversaires sur et hors du terrain.</p>
+                </div>
+
+                <div class="gold-border-glow bg-navy-800/80 rounded-2xl p-7 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-xl bg-navy-900 border border-gold-500/40 flex items-center justify-center text-gold-400 text-2xl mb-5">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3 data-i18n="val2_title" class="font-heading text-xl font-bold uppercase text-white mb-2">Esprit d'Équipe</h3>
+                    <p data-i18n="val2_desc" class="text-sm text-gray-400">La solidarité et le collectif passent avant tout pour bâtir une équipe invincible.</p>
+                </div>
+
+                <div class="gold-border-glow bg-navy-800/80 rounded-2xl p-7 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-xl bg-navy-900 border border-gold-500/40 flex items-center justify-center text-gold-400 text-2xl mb-5">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+                    <h3 data-i18n="val3_title" class="font-heading text-xl font-bold uppercase text-white mb-2">Travail & Discipline</h3>
+                    <p data-i18n="val3_desc" class="text-sm text-gray-400">La rigueur quotidienne et la persévérance sont les clés du succès dans le football moderne.</p>
+                </div>
+
+                <div class="gold-border-glow bg-navy-800/80 rounded-2xl p-7 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-xl bg-navy-900 border border-gold-500/40 flex items-center justify-center text-gold-400 text-2xl mb-5">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 data-i18n="val4_title" class="font-heading text-xl font-bold uppercase text-white mb-2">Excellence</h3>
+                    <p data-i18n="val4_desc" class="text-sm text-gray-400">Viser l'excellence technique, tactique et physique à chaque séance d'entraînement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CATÉGORIES D'ÂGE SECTION -->
+    <section id="categories" class="py-20 sm:py-28 bg-navy-800 border-y border-gold-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span data-i18n="cat_tag" class="text-gold-400 font-bold text-xs sm:text-sm uppercase tracking-[0.25em]">Parcours de Formation</span>
+                <h2 data-i18n="cat_title" class="font-heading text-3xl sm:text-5xl font-bold uppercase mt-2 mb-4">
+                    Nos <span class="text-gold-gradient">Catégories d'Âge</span>
+                </h2>
+                <p data-i18n="cat_desc" class="text-gray-300 text-base sm:text-lg">
+                    Un programme méthodologique adapté à chaque étape du développement physique et mental de l'enfant.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="gold-border-glow bg-navy-900 rounded-2xl overflow-hidden flex flex-col">
+                    <div class="bg-gold-gradient px-6 py-4 text-navy-900 flex items-center justify-between">
+                        <span class="font-heading text-2xl font-bold uppercase">U7</span>
+                        <span class="text-xs font-extrabold uppercase bg-navy-900 text-gold-400 px-3 py-1 rounded-full">4 - 6 Ans</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-white mb-2">Baby Foot • Motricité</h3>
+                        <p class="text-sm text-gray-400 mb-5 flex-1">Éveil sportif ludique, coordination motrice et découverte du ballon dans un environnement bienveillant.</p>
+                        <a href="#inscription" class="w-full py-2.5 rounded-lg border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-navy-900 font-bold text-xs uppercase tracking-wider text-center transition-colors">Inscrire</a>
+                    </div>
+                </div>
+
+                <div class="gold-border-glow bg-navy-900 rounded-2xl overflow-hidden flex flex-col">
+                    <div class="bg-gold-gradient px-6 py-4 text-navy-900 flex items-center justify-between">
+                        <span class="font-heading text-2xl font-bold uppercase">U9</span>
+                        <span class="text-xs font-extrabold uppercase bg-navy-900 text-gold-400 px-3 py-1 rounded-full">7 - 8 Ans</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-white mb-2">Initiation & Bases</h3>
+                        <p class="text-sm text-gray-400 mb-5 flex-1">Apprentissage des fondamentaux : conduite de balle, passe, contrôle et premiers jeux réduits.</p>
+                        <a href="#inscription" class="w-full py-2.5 rounded-lg border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-navy-900 font-bold text-xs uppercase tracking-wider text-center transition-colors">Inscrire</a>
+                    </div>
+                </div>
+
+                <div class="gold-border-glow bg-navy-900 rounded-2xl overflow-hidden flex flex-col">
+                    <div class="bg-gold-gradient px-6 py-4 text-navy-900 flex items-center justify-between">
+                        <span class="font-heading text-2xl font-bold uppercase">U11</span>
+                        <span class="text-xs font-extrabold uppercase bg-navy-900 text-gold-400 px-3 py-1 rounded-full">9 - 10 Ans</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-white mb-2">Développement Technique</h3>
+                        <p class="text-sm text-gray-400 mb-5 flex-1">Perfectionnement technique individuel, vivacité, dribble et matchs éducatifs (7v7).</p>
+                        <a href="#inscription" class="w-full py-2.5 rounded-lg border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-navy-900 font-bold text-xs uppercase tracking-wider text-center transition-colors">Inscrire</a>
+                    </div>
+                </div>
+
+                <div class="gold-border-glow bg-navy-900 rounded-2xl overflow-hidden flex flex-col">
+                    <div class="bg-gold-gradient px-6 py-4 text-navy-900 flex items-center justify-between">
+                        <span class="font-heading text-2xl font-bold uppercase">U13</span>
+                        <span class="text-xs font-extrabold uppercase bg-navy-900 text-gold-400 px-3 py-1 rounded-full">11 - 12 Ans</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-white mb-2">Tactique & Jeu Collectif</h3>
+                        <p class="text-sm text-gray-400 mb-5 flex-1">Intelligence de jeu, placement sur le terrain, transitions et tournois régionaux (9v9).</p>
+                        <a href="#inscription" class="w-full py-2.5 rounded-lg border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-navy-900 font-bold text-xs uppercase tracking-wider text-center transition-colors">Inscrire</a>
+                    </div>
+                </div>
+
+                <div class="gold-border-glow bg-navy-900 rounded-2xl overflow-hidden flex flex-col">
+                    <div class="bg-gold-gradient px-6 py-4 text-navy-900 flex items-center justify-between">
+                        <span class="font-heading text-2xl font-bold uppercase">U15</span>
+                        <span class="text-xs font-extrabold uppercase bg-navy-900 text-gold-400 px-3 py-1 rounded-full">13 - 14 Ans</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-white mb-2">Transition Foot à 11</h3>
+                        <p class="text-sm text-gray-400 mb-5 flex-1">Organisation tactique avancée, développement athlétique et intensité en compétition.</p>
+                        <a href="#inscription" class="w-full py-2.5 rounded-lg border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-navy-900 font-bold text-xs uppercase tracking-wider text-center transition-colors">Inscrire</a>
+                    </div>
+                </div>
+
+                <div class="gold-border-glow bg-navy-900 rounded-2xl overflow-hidden flex flex-col">
+                    <div class="bg-gold-gradient px-6 py-4 text-navy-900 flex items-center justify-between">
+                        <span class="font-heading text-2xl font-bold uppercase">U17</span>
+                        <span class="text-xs font-extrabold uppercase bg-navy-900 text-gold-400 px-3 py-1 rounded-full">15 - 16 Ans</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-white mb-2">Performance & Compétition</h3>
+                        <p class="text-sm text-gray-400 mb-5 flex-1">Préparation physique complète, mental de compétiteur et préparation aux détections (11v11).</p>
+                        <a href="#inscription" class="w-full py-2.5 rounded-lg border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-navy-900 font-bold text-xs uppercase tracking-wider text-center transition-colors">Inscrire</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. HORAIRES & ENTRAÎNEMENT SECTION -->
+    <section id="programmes" class="py-20 sm:py-28 bg-navy-900 pitch-pattern">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span data-i18n="sched_tag" class="text-gold-400 font-bold text-xs sm:text-sm uppercase tracking-[0.25em]">Planning Hebdomadaire</span>
+                <h2 data-i18n="sched_title" class="font-heading text-3xl sm:text-5xl font-bold uppercase mt-2">
+                    Horaires & <span class="text-gold-gradient">Entraînements</span>
+                </h2>
+            </div>
+
+            <div class="bg-navy-800 border border-gold-500/30 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-navy-950/80 border-b border-gold-500/30 text-gold-400 text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="p-4 sm:p-5 font-heading">Catégorie</th>
+                                <th class="p-4 sm:p-5 font-heading">Jours</th>
+                                <th class="p-4 sm:p-5 font-heading">Horaires</th>
+                                <th class="p-4 sm:p-5 font-heading text-right">Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gold-500/10 text-sm">
+                            <tr class="hover:bg-navy-700/40 transition-colors">
+                                <td class="p-4 sm:p-5 font-bold text-white">U7 <span class="text-xs text-gold-400 block">4 - 6 Ans</span></td>
+                                <td class="p-4 sm:p-5 text-gray-300">Mercredi • Samedi • Dimanche</td>
+                                <td class="p-4 sm:p-5 text-gold-300 font-semibold">10h00 - 11h30</td>
+                                <td class="p-4 sm:p-5 text-right text-gray-400">Éveil & Motricité</td>
+                            </tr>
+                            <tr class="hover:bg-navy-700/40 transition-colors">
+                                <td class="p-4 sm:p-5 font-bold text-white">U9 - U11 <span class="text-xs text-gold-400 block">7 - 10 Ans</span></td>
+                                <td class="p-4 sm:p-5 text-gray-300">Mardi • Jeudi • Samedi</td>
+                                <td class="p-4 sm:p-5 text-gold-300 font-semibold">17h30 - 19h00</td>
+                                <td class="p-4 sm:p-5 text-right text-gray-400">Bases Techniques</td>
+                            </tr>
+                            <tr class="hover:bg-navy-700/40 transition-colors">
+                                <td class="p-4 sm:p-5 font-bold text-white">U13 <span class="text-xs text-gold-400 block">11 - 12 Ans</span></td>
+                                <td class="p-4 sm:p-5 text-gray-300">Lundi • Mercredi • Vendredi</td>
+                                <td class="p-4 sm:p-5 text-gold-300 font-semibold">18h00 - 19h30</td>
+                                <td class="p-4 sm:p-5 text-right text-gray-400">Tactique & Jeu</td>
+                            </tr>
+                            <tr class="hover:bg-navy-700/40 transition-colors">
+                                <td class="p-4 sm:p-5 font-bold text-white">U15 - U17 <span class="text-xs text-gold-400 block">13 - 16 Ans</span></td>
+                                <td class="p-4 sm:p-5 text-gray-300">Mardi • Jeudi • Dimanche</td>
+                                <td class="p-4 sm:p-5 text-gold-300 font-semibold">18h30 - 20h00</td>
+                                <td class="p-4 sm:p-5 text-right text-gray-400">Performance & Matchs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. INSCRIPTION & CONTACT SECTION -->
+    <section id="inscription" class="py-20 sm:py-28 bg-navy-800 border-t border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Contact Info Left Column -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span data-i18n="reg_tag" class="text-gold-400 font-bold text-xs sm:text-sm uppercase tracking-[0.25em]">Rejoignez la Meute</span>
+                        <h2 data-i18n="reg_title" class="font-heading text-3xl sm:text-5xl font-bold uppercase mt-2 mb-4">
+                            Inscrivez Votre <span class="text-gold-gradient">Champion</span>
+                        </h2>
+                        <p data-i18n="reg_desc" class="text-gray-300 leading-relaxed">
+                            Remplissez le formulaire ci-contre pour finaliser l'inscription de votre enfant. Notre équipe vous contactera rapidement via WhatsApp ou téléphone.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-navy-900 border border-gold-500/20">
+                            <div class="w-12 h-12 rounded-lg bg-gold-500/15 flex items-center justify-center text-gold-400 text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider">Adresse</div>
+                                <div class="font-semibold text-white">Casablanca, Maroc</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-navy-900 border border-gold-500/20">
+                            <div class="w-12 h-12 rounded-lg bg-gold-500/15 flex items-center justify-center text-gold-400 text-xl">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider">Téléphone / WhatsApp</div>
+                                <div class="font-semibold text-white">+212 6 00 00 00 00</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-navy-900 border border-gold-500/20">
+                            <div class="w-12 h-12 rounded-lg bg-gold-500/15 flex items-center justify-center text-gold-400 text-xl">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider">Email</div>
+                                <div class="font-semibold text-white">contact@darouichacademy.ma</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Registration Form Right Column -->
+                <div class="lg:col-span-7">
+                    <form id="registrationForm" class="bg-navy-900 border border-gold-500/40 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="childName" data-i18n="lbl_player" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Nom complet du joueur *</label>
+                                <input type="text" id="childName" required placeholder="Ex: Yassine El Amrani"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 transition-colors">
+                            </div>
+                            <div>
+                                <label for="childAge" data-i18n="lbl_age" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Âge (4 à 16 ans) *</label>
+                                <input type="number" id="childAge" min="4" max="16" required placeholder="Ex: 10"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="parentName" data-i18n="lbl_parent" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Nom du parent *</label>
+                                <input type="text" id="parentName" required placeholder="Ex: Karim El Amrani"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 transition-colors">
+                            </div>
+                            <div>
+                                <label for="phone" data-i18n="lbl_phone" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Téléphone / WhatsApp *</label>
+                                <input type="tel" id="phone" required placeholder="Ex: 06 12 34 56 78"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="category" data-i18n="lbl_cat" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Catégorie souhaitée *</label>
+                            <select id="category" required
+                                class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400 transition-colors">
+                                <option value="">-- Sélectionnez une catégorie --</option>
+                                <option value="U7">U7 (4 - 6 ans)</option>
+                                <option value="U9">U9 (7 - 8 ans)</option>
+                                <option value="U11">U11 (9 - 10 ans)</option>
+                                <option value="U13">U13 (11 - 12 ans)</option>
+                                <option value="U15">U15 (13 - 14 ans)</option>
+                                <option value="U17">U17 (15 - 16 ans)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="note" data-i18n="lbl_note" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Note / Remarque (Optionnel)</label>
+                            <textarea id="note" rows="2" placeholder="Poste préféré, expérience précédente..."
+                                class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="btn-gold w-full py-4 rounded-xl font-bold text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 mt-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="form_submit">Envoyer la Demande d'Inscription</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="bg-navy-950 border-t border-gold-500/20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-navy-800">
+                <div class="flex items-center gap-3">
+                    <div class="academy-logo-container w-10 h-10 rounded-lg bg-navy-900 border border-gold-500/60 p-1 flex items-center justify-center overflow-hidden">
+                        <svg viewBox="0 0 120 130" class="w-full h-full object-contain" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 6L106 24V64C106 92 84 114 60 124C36 114 14 92 14 64V24L60 6Z" fill="#050E26" stroke="#D4AF37" stroke-width="6"/>
+                            <text x="60" y="64" text-anchor="middle" fill="#D4AF37" font-family="Oswald, sans-serif" font-weight="700" font-size="30" letter-spacing="1.5">DA</text>
+                            <circle cx="60" cy="88" r="9" fill="#0A1635" stroke="#D4AF37" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <span class="font-heading text-2xl font-bold tracking-wider text-gold-gradient">DAROUICH</span>
+                    <span class="text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase">Football Academy</span>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+                    <a href="#accueil" class="hover:text-gold-400 transition-colors">Accueil</a>
+                    <a href="#apropos" class="hover:text-gold-400 transition-colors">À Propos</a>
+                    <a href="#categories" class="hover:text-gold-400 transition-colors">Catégories</a>
+                    <a href="#programmes" class="hover:text-gold-400 transition-colors">Horaires</a>
+                    <a href="#inscription" class="hover:text-gold-400 transition-colors">Inscription</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="#" class="w-10 h-10 rounded-lg bg-navy-800 border border-gold-500/20 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-navy-900 transition-all"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-lg bg-navy-800 border border-gold-500/20 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-navy-900 transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-lg bg-navy-800 border border-gold-500/20 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-navy-900 transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-500">
+                <div>© 2024 Darouich Football Academy. Tous droits réservés.</div>
+                <button id="openAdminBtn" class="text-gray-500 hover:text-gold-400 transition-colors flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                    <span>Admin</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 9. PROTECTED ADMIN PANEL MODAL -->
+    <div id="adminModal" class="hidden fixed inset-0 z-[100] bg-navy-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-navy-900 border border-gold-500/40 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-navy-950 border-b border-gold-500/20">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-shield-halved text-gold-400 text-xl"></i>
+                    <h3 class="font-heading text-xl font-bold uppercase tracking-wider text-white">Espace Admin — <span class="text-gold-400">Darouich</span></h3>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="adminLogoutBtn" class="hidden px-3 py-1.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 text-xs font-bold uppercase">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Déconnexion
+                    </button>
+                    <button id="closeAdminBtn" class="w-8 h-8 rounded-lg bg-navy-800 text-gray-400 hover:text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+                
+                <!-- Firebase Missing Config Warning Banner -->
+                <div id="firebaseWarningBanner" class="hidden bg-amber-500/10 border border-amber-500/40 rounded-xl p-4 flex items-start gap-3 text-amber-200 text-sm">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg mt-0.5"></i>
+                    <div>
+                        <p class="font-bold">Configuration Firebase requise (إعداد Firebase مطلوب)</p>
+                        <p class="text-xs text-amber-200/80 mt-1">
+                            Collez vos clés <code class="bg-navy-950 px-1.5 py-0.5 rounded text-gold-300">firebaseConfig</code> en haut du script JavaScript pour activer la synchronisation en temps réel du logo et des inscriptions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- View A: Login Form -->
+                <div id="adminLoginView" class="max-w-md mx-auto py-8">
+                    <div class="text-center mb-6">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 text-2xl mb-3">
+                            <i class="fa-solid fa-user-lock"></i>
+                        </div>
+                        <h4 class="font-heading text-2xl font-bold uppercase text-white">Connexion Admin</h4>
+                        <p class="text-xs text-gray-400 mt-1">Connectez-vous avec votre compte Firebase Auth</p>
+                    </div>
+
+                    <form id="adminLoginForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gold-400 mb-1.5">Email Admin</label>
+                            <input type="email" id="adminEmail" required placeholder="admin@darouichacademy.ma"
+                                class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gold-400 mb-1.5">Mot de passe</label>
+                            <input type="password" id="adminPassword" required placeholder="••••••••"
+                                class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-gold-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                        </div>
+                        <div id="adminLoginError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg p-3"></div>
+                        <button type="submit" class="btn-gold w-full py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider">
+                            Se Connecter
+                        </button>
+                    </form>
+                </div>
+
+                <!-- View B: Admin Dashboard (Authenticated) -->
+                <div id="adminDashboardView" class="hidden space-y-8">
+                    
+                    <!-- 1) Logo Manager -->
+                    <div class="bg-navy-800/80 border border-gold-500/30 rounded-2xl p-5 sm:p-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-image text-gold-400"></i>
+                            <h4 class="font-heading text-lg font-bold uppercase text-white">Logo Global de l'Académie (Synchronisé pour tous)</h4>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6 items-center">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Importer une image depuis votre appareil</label>
+                                    <input type="file" id="logoFileInput" accept="image/*"
+                                        class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-navy-900 hover:file:bg-gold-400 cursor-pointer bg-navy-900 border border-gold-500/20 rounded-xl p-1.5">
+                                    <p class="text-[11px] text-gray-400 mt-1">L'image sera compressée automatiquement pour être enregistrée dans Firestore (&lt; 1 Mo).</p>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Ou coller un lien d'image (URL HTTPS)</label>
+                                    <input type="url" id="logoUrlInput" placeholder="https://exemple.com/logo.png"
+                                        class="w-full px-3 py-2.5 rounded-xl bg-navy-900 border border-gold-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                                </div>
+
+                                <button id="saveLogoBtn" class="btn-gold px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Enregistrer & Appliquer le Logo</span>
+                                </button>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center bg-navy-950/70 border border-dashed border-gold-500/30 rounded-xl p-4 h-40">
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Aperçu du Logo</span>
+                                <div id="adminLogoPreview" class="w-24 h-24 flex items-center justify-center overflow-hidden rounded-lg">
+                                    <i class="fa-solid fa-shield-halved text-gold-400/50 text-4xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2) Real-time Registrations List -->
+                    <div class="bg-navy-800/80 border border-gold-500/30 rounded-2xl p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-users text-gold-400"></i>
+                                <h4 class="font-heading text-lg font-bold uppercase text-white">Inscriptions Reçues</h4>
+                            </div>
+                            <span id="registrationsCount" class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">0</span>
+                        </div>
+
+                        <div id="registrationsList" class="space-y-3">
+                            <div class="text-center py-8 text-gray-400 text-sm">Aucune inscription pour le moment.</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Toast Message Box (No alert()) -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-[110] max-w-sm bg-navy-800 border-2 border-gold-500 rounded-xl shadow-2xl p-4 flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center text-gold-400 shrink-0">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-xl"></i>
+        </div>
+        <div>
+            <h4 id="toastTitle" class="font-bold text-white text-sm">Succès !</h4>
+            <p id="toastMessage" class="text-xs text-gray-300 mt-1">Opération effectuée.</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK v10 (ES Modules via CDN) & App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { 
+            getFirestore, doc, setDoc, onSnapshot, 
+            collection, addDoc, deleteDoc, serverTimestamp, query, orderBy 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // =========================================================================
+        // إعداد FIREBASE (CONFIGURATION FIREBASE)
+        // الصق المفاتيح ديال مشروع Firebase ديالك هنا باش يخدم اللوغو المشترك والتسجيل
+        // Collez vos clés Firebase ici pour activer le logo global et les inscriptions
+        // =========================================================================
+        const firebaseConfig = {
+  apiKey: "AIzaSyDwF417u12Q3QYi12BBXpy7fHDcpTAd40s",
+  authDomain: "darouich-academy.firebaseapp.com",
+  projectId: "darouich-academy",
+  storageBucket: "darouich-academy.firebasestorage.app",
+  messagingSenderId: "728696105988",
+  appId: "1:728696105988:web:fce7fd563023c23e729951",
+  measurementId: "G-LHE2ZDLH5X"
+};
+        const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+
+        let app = null;
+        let auth = null;
+        let db = null;
+        let unsubscribeRegistrations = null;
+        let pendingLogoDataUrl = null;
+
+        if (isFirebaseConfigured) {
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            } catch (err) {
+                console.error("Firebase init error:", err);
+            }
+        } else {
+            document.getElementById('firebaseWarningBanner').classList.remove('hidden');
+        }
+
+        // Helper: Show Toast
+        function showToast(title, message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            toastIcon.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-xl text-red-400' 
+                : 'fa-solid fa-circle-check text-xl text-gold-400';
+
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-show');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-show');
+            }, 5000);
+        }
+
+        // 1. GLOBAL LOGO SYNC (Navbar, Hero, Footer)
+        function applyGlobalLogo(logoUrl) {
+            if (!logoUrl) return;
+            document.querySelectorAll('.academy-logo-container').forEach(container => {
+                container.innerHTML = `<img src="${logoUrl}" alt="Darouich Football Academy" class="w-full h-full object-contain">`;
+            });
+            const adminPreview = document.getElementById('adminLogoPreview');
+            if (adminPreview) {
+                adminPreview.innerHTML = `<img src="${logoUrl}" alt="Logo Preview" class="w-full h-full object-contain">`;
+            }
+        }
+
+        if (db) {
+            onSnapshot(doc(db, 'settings', 'academy'), (snap) => {
+                if (snap.exists() && snap.data().logoUrl) {
+                    applyGlobalLogo(snap.data().logoUrl);
+                }
+            }, (err) => console.error("Logo sync error:", err));
+        }
+
+        // 2. PUBLIC REGISTRATION FORM
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const playerName = document.getElementById('childName').value.trim();
+            const age = parseInt(document.getElementById('childAge').value, 10);
+            const parentName = document.getElementById('parentName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const category = document.getElementById('category').value;
+            const note = document.getElementById('note').value.trim();
+
+            if (!db) {
+                showToast(
+                    currentLang === 'ar' ? 'تم التسجيل (تجريبي)' : 'Demande enregistrée (Mode Démo)',
+                    currentLang === 'ar' 
+                        ? 'أضف مفاتيح Firebase باش توصل البيانات لـ Admin.' 
+                        : 'Configurez Firebase pour recevoir cette inscription dans l\'Admin.',
+                    false
+                );
+                form.reset();
+                return;
+            }
+
+            submitBtn.disabled = true;
+            try {
+                await addDoc(collection(db, 'registrations'), {
+                    playerName,
+                    age,
+                    category,
+                    parentName,
+                    phone,
+                    note,
+                    createdAt: serverTimestamp()
+                });
+                showToast(
+                    currentLang === 'ar' ? 'تم إرسال الطلب بنجاح!' : 'Demande envoyée avec succès !',
+                    currentLang === 'ar' 
+                        ? `شكراً! تم تسجيل ${playerName} (${category}). سنتواصل معك قريباً.` 
+                        : `Merci ! L'inscription de ${playerName} (${category}) est bien enregistrée.`
+                );
+                form.reset();
+            } catch (err) {
+                console.error(err);
+                showToast('Erreur', 'Impossible d\'envoyer la demande. Vérifiez votre connexion.', true);
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        // 3. ADMIN PANEL LOGIC
+        const adminModal = document.getElementById('adminModal');
+        const openAdminBtn = document.getElementById('openAdminBtn');
+        const closeAdminBtn = document.getElementById('closeAdminBtn');
+        const adminLoginView = document.getElementById('adminLoginView');
+        const adminDashboardView = document.getElementById('adminDashboardView');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminLoginError = document.getElementById('adminLoginError');
+
+        openAdminBtn.addEventListener('click', () => adminModal.classList.remove('hidden'));
+        closeAdminBtn.addEventListener('click', () => adminModal.classList.add('hidden'));
+
+        if (auth) {
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    adminLoginView.classList.add('hidden');
+                    adminDashboardView.classList.remove('hidden');
+                    adminLogoutBtn.classList.remove('hidden');
+                    listenToRegistrations();
+                } else {
+                    adminLoginView.classList.remove('hidden');
+                    adminDashboardView.classList.add('hidden');
+                    adminLogoutBtn.classList.add('hidden');
+                    if (unsubscribeRegistrations) unsubscribeRegistrations();
+                }
+            });
+        }
+
+        adminLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth) {
+                adminLoginError.textContent = "Firebase n'est pas encore configuré.";
+                adminLoginError.classList.remove('hidden');
+                return;
+            }
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            adminLoginError.classList.add('hidden');
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (err) {
+                adminLoginError.textContent = "Email ou mot de passe incorrect.";
+                adminLoginError.classList.remove('hidden');
+            }
+        });
+
+        adminLogoutBtn.addEventListener('click', async () => {
+            if (auth) await signOut(auth);
+        });
+
+        // Logo Compression (< 1MB for Firestore)
+        const logoFileInput = document.getElementById('logoFileInput');
+        const logoUrlInput = document.getElementById('logoUrlInput');
+        const saveLogoBtn = document.getElementById('saveLogoBtn');
+
+        logoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 400;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > maxSize) {
+                        height *= maxSize / width;
+                        width = maxSize;
+                    } else if (height > maxSize) {
+                        width *= maxSize / height;
+                        height = maxSize;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    pendingLogoDataUrl = canvas.toDataURL('image/png', 0.85);
+                    document.getElementById('adminLogoPreview').innerHTML = `<img src="${pendingLogoDataUrl}" class="w-full h-full object-contain">`;
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        saveLogoBtn.addEventListener('click', async () => {
+            const urlVal = logoUrlInput.value.trim();
+            const finalLogo = urlVal || pendingLogoDataUrl;
+
+            if (!finalLogo) {
+                showToast('Attention', 'Veuillez importer une image ou coller un lien URL.', true);
+                return;
+            }
+            if (!db) {
+                showToast('Firebase requis', 'Ajoutez vos clés Firebase pour sauvegarder pour tous.', true);
+                return;
+            }
+
+            try {
+                await setDoc(doc(db, 'settings', 'academy'), {
+                    logoUrl: finalLogo,
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+                applyGlobalLogo(finalLogo);
+                pendingLogoDataUrl = null;
+                logoUrlInput.value = '';
+                logoFileInput.value = '';
+                showToast('Logo mis à jour !', 'Le nouveau logo est maintenant visible pour tous les visiteurs.');
+            } catch (err) {
+                console.error(err);
+                showToast('Erreur', 'Échec de l\'enregistrement du logo (vérifiez la taille ou les règles Firestore).', true);
+            }
+        });
+
+        // Real-time Registrations List
+        function formatPhoneForWhatsApp(phone) {
+            let cleaned = phone.replace(/\D/g, '');
+            if (cleaned.startsWith('0')) cleaned = '212' + cleaned.slice(1);
+            return cleaned;
+        }
+
+        function listenToRegistrations() {
+            const listEl = document.getElementById('registrationsList');
+            const countEl = document.getElementById('registrationsCount');
+            const q = query(collection(db, 'registrations'), orderBy('createdAt', 'desc'));
+
+            unsubscribeRegistrations = onSnapshot(q, (snapshot) => {
+                countEl.textContent = snapshot.size;
+                if (snapshot.empty) {
+                    listEl.innerHTML = `<div class="text-center py-8 text-gray-400 text-sm">Aucune inscription pour le moment.</div>`;
+                    return;
+                }
+
+                listEl.innerHTML = '';
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const waNumber = formatPhoneForWhatsApp(data.phone || '');
+                    const waMsg = encodeURIComponent(`Bonjour ${data.parentName || ''}, merci pour l'inscription de ${data.playerName || ''} (${data.category || ''}) à la Darouich Football Academy.`);
+                    const dateStr = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleDateString('fr-FR') : 'Récent';
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-navy-900 border border-gold-500/20 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+                    card.innerHTML = `
+                        <div class="space-y-1 text-sm">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-bold text-white text-base">${data.playerName || '-'}</span>
+                                <span class="px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 text-xs font-bold">${data.category || '-'}</span>
+                                <span class="text-xs text-gray-400">(${data.age || '-'} ans)</span>
+                            </div>
+                            <div class="text-gray-300 text-xs">
+                                <i class="fa-solid fa-user text-gold-400 mr-1"></i> Parent: ${data.parentName || '-'} &nbsp;•&nbsp;
+                                <i class="fa-solid fa-phone text-gold-400 mr-1"></i> ${data.phone || '-'} &nbsp;•&nbsp;
+                                <span class="text-gray-400">${dateStr}</span>
+                            </div>
+                            ${data.note ? `<div class="text-xs text-gray-400 italic">"${data.note}"</div>` : ''}
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <a href="https://wa.me/${waNumber}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                                class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                            </a>
+                            <button data-delete-id="${docSnap.id}"
+                                class="delete-reg-btn px-3 py-2 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 text-xs font-bold transition-colors">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    listEl.appendChild(card);
+                });
+
+                listEl.querySelectorAll('.delete-reg-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const id = btn.getAttribute('data-delete-id');
+                        try {
+                            await deleteDoc(doc(db, 'registrations', id));
+                            showToast('Supprimé', 'Inscription supprimée avec succès.');
+                        } catch (err) {
+                            showToast('Erreur', 'Impossible de supprimer.', true);
+                        }
+                    });
+                });
+            }, (err) => {
+                console.error("Registrations listener error:", err);
+            });
+        }
+
+        // 4. UI Helpers (Navbar, Mobile Menu, Auto-Category)
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) navbar.classList.add('nav-scrolled');
+            else navbar.classList.remove('nav-scrolled');
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const childAgeInput = document.getElementById('childAge');
+        const categorySelect = document.getElementById('category');
+        childAgeInput.addEventListener('input', () => {
+            const age = parseInt(childAgeInput.value, 10);
+            if (age >= 4 && age <= 6) categorySelect.value = "U7";
+            else if (age >= 7 && age <= 8) categorySelect.value = "U9";
+            else if (age >= 9 && age <= 10) categorySelect.value = "U11";
+            else if (age >= 11 && age <= 12) categorySelect.value = "U13";
+            else if (age >= 13 && age <= 14) categorySelect.value = "U15";
+            else if (age >= 15 && age <= 16) categorySelect.value = "U17";
+        });
+
+        // 5. FR / AR Language Switcher
+        let currentLang = 'fr';
+        const translations = {
+            ar: {
+                nav_home: 'الرئيسية',
+                nav_about: 'من نحن',
+                nav_categories: 'الفئات العمرية',
+                nav_schedule: 'التوقيت',
+                nav_register: 'التسجيل',
+                btn_enroll_nav: 'سجل الآن',
+                hero_badge: 'الدار البيضاء، المغرب • تأسست سنة 2024',
+                hero_title: 'نكون <span class="text-gold-gradient">أبطال</span> الغد',
+                hero_subtitle: 'أكاديمية كرة القدم للمواهب الشابة من 4 إلى 16 سنة — الانضباط، الشغف والتميز منذ 2024.',
+                hero_cta1: 'انضم للأكاديمية',
+                hero_cta2: 'اكتشف فئاتنا',
+                stat_age: 'سنة (من U7 إلى U17)',
+                stat_year: 'سنة التأسيس',
+                stat_coach: 'مدربون معتمدون',
+                stat_training: 'تداريب حديثة',
+                about_tag: 'هويتنا',
+                about_title: 'عقلية <span class="text-gold-gradient">الأسد</span>',
+                about_desc: 'تأسست أكاديمية درويش لكرة القدم سنة 2024 بالدار البيضاء، وتهدف إلى تقديم تأطير رياضي وتربوي متميز للاعبين الشباب من 4 إلى 16 سنة.',
+                val1_title: 'الاحترام',
+                val1_desc: 'تجاه الزملاء، المدربين، الحكام والخصوم داخل وخارج الملعب.',
+                val2_title: 'روح الفريق',
+                val2_desc: 'التضامن والعمل الجماعي هما أساس بناء فريق قوي لا يقهر.',
+                val3_title: 'العمل والانضباط',
+                val3_desc: 'الجدية اليومية والمثابرة هما مفتاح النجاح في كرة القدم الحديثة.',
+                val4_title: 'التميز',
+                val4_desc: 'السعي نحو التميز التقني والتكتيكي والبدني في كل حصة تدريبية.',
+                cat_tag: 'مسار التكوين',
+                cat_title: 'الفئات <span class="text-gold-gradient">العمرية</span>',
+                cat_desc: 'برنامج منهجي متكامل ومناسب لكل مرحلة من مراحل نمو الطفل.',
+                sched_tag: 'البرنامج الأسبوعي',
+                sched_title: 'أوقات <span class="text-gold-gradient">التداريب</span>',
+                reg_tag: 'انضم إلينا',
+                reg_title: 'سجل <span class="text-gold-gradient">بطلك</span> الآن',
+                reg_desc: 'املأ الاستمارة لإتمام تسجيل طفلك في الأكاديمية، وسيتواصل معك فريقنا عبر الواتساب أو الهاتف.',
+                lbl_player: 'الاسم الكامل للاعب *',
+                lbl_age: 'العمر (4 إلى 16 سنة) *',
+                lbl_parent: 'اسم ولي الأمر *',
+                lbl_phone: 'الهاتف / الواتساب *',
+                lbl_cat: 'الفئة المطلوبة *',
+                lbl_note: 'ملاحظة (اختياري)',
+                form_submit: 'إرسال طلب التسجيل'
+            },
+            fr: {
+                nav_home: 'Accueil',
+                nav_about: 'À Propos',
+                nav_categories: "Catégories d'Âge",
+                nav_schedule: 'Programmes',
+                nav_register: 'Inscription',
+                btn_enroll_nav: "S'inscrire",
+                hero_badge: 'Casablanca, Maroc • Fondée en 2024',
+                hero_title: 'Formons les <span class="text-gold-gradient">Champions</span> de Demain',
+                hero_subtitle: 'Académie de football pour les jeunes talents de 4 à 16 ans — Discipline, Passion et Excellence depuis 2024.',
+                hero_cta1: "Rejoindre l'Académie",
+                hero_cta2: 'Découvrir nos Catégories',
+                stat_age: 'Ans (U7 à U17)',
+                stat_year: 'Année de Création',
+                stat_coach: 'Coachs Certifiés',
+                stat_training: 'Entraînements Modernes',
+                about_tag: 'Notre Identité',
+                about_title: 'La Mentalité du <span class="text-gold-gradient">Lion</span>',
+                about_desc: "Fondée en 2024 à Casablanca, la Darouich Football Academy a pour mission d'offrir un encadrement sportif et éducatif d'excellence aux jeunes joueurs de 4 à 16 ans. Nous développons non seulement des footballeurs techniques et intelligents, mais aussi des jeunes citoyens exemplaires.",
+                val1_title: 'Respect',
+                val1_desc: 'Envers les coéquipiers, les coachs, les arbitres et les adversaires sur et hors du terrain.',
+                val2_title: "Esprit d'Équipe",
+                val2_desc: 'La solidarité et le collectif passent avant tout pour bâtir une équipe invincible.',
+                val3_title: 'Travail & Discipline',
+                val3_desc: 'La rigueur quotidienne et la persévérance sont les clés du succès dans le football moderne.',
+                val4_title: 'Excellence',
+                val4_desc: "Viser l'excellence technique, tactique et physique à chaque séance d'entraînement.",
+                cat_tag: 'Parcours de Formation',
+                cat_title: 'Nos <span class="text-gold-gradient">Catégories d\'Âge</span>',
+                cat_desc: "Un programme méthodologique adapté à chaque étape du développement physique et mental de l'enfant.",
+                sched_tag: 'Planning Hebdomadaire',
+                sched_title: 'Horaires & <span class="text-gold-gradient">Entraînements</span>',
+                reg_tag: 'Rejoignez la Meute',
+                reg_title: 'Inscrivez Votre <span class="text-gold-gradient">Champion</span>',
+                reg_desc: "Remplissez le formulaire ci-contre pour finaliser l'inscription de votre enfant. Notre équipe vous contactera rapidement via WhatsApp ou téléphone.",
+                lbl_player: 'Nom complet du joueur *',
+                lbl_age: 'Âge (4 à 16 ans) *',
+                lbl_parent: 'Nom du parent *',
+                lbl_phone: 'Téléphone / WhatsApp *',
+                lbl_cat: 'Catégorie souhaitée *',
+                lbl_note: 'Note / Remarque (Optionnel)',
+                form_submit: "Envoyer la Demande d'Inscription"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+
+            const nextLabel = currentLang === 'fr' ? 'AR' : 'FR';
+            document.getElementById('langLabel').textContent = nextLabel;
+            document.getElementById('langLabelMobile').textContent = nextLabel;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+        }
+
+        document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+        document.getElementById('langToggleMobile').addEventListener('click', toggleLanguage);
+    </script>
+</body>
+</html>
