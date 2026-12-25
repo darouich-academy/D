@@ -735,7 +735,18 @@
                             </div>
                         </div>
                     </div>
-
+<div id="admin-settings-box" style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);display:grid;gap:10px;">
+  <div style="font-weight:700;color:#f5c84c;">INFOS & HORAIRES (GLOBAL)</div>
+  <input id="adm-phone" type="text" placeholder="Téléphone / WhatsApp" style="padding:10px;border-radius:8px;background:#0d172a;color:#fff;border:1px solid rgba(255,255,255,0.15);" />
+  <input id="adm-whatsapp" type="text" placeholder="WhatsApp sans + (ex: 2126...)" style="padding:10px;border-radius:8px;background:#0d172a;color:#fff;border:1px solid rgba(255,255,255,0.15);" />
+  <input id="adm-email" type="email" placeholder="Email" style="padding:10px;border-radius:8px;background:#0d172a;color:#fff;border:1px solid rgba(255,255,255,0.15);" />
+  <input id="adm-address" type="text" placeholder="Adresse" style="padding:10px;border-radius:8px;background:#0d172a;color:#fff;border:1px solid rgba(255,255,255,0.15);" />
+  <input id="adm-schedule" type="text" placeholder="Horaires (ex: Lun-Sam 17h-20h)" style="padding:10px;border-radius:8px;background:#0d172a;color:#fff;border:1px solid rgba(255,255,255,0.15);" />
+  <button id="save-settings-btn" type="button" style="padding:12px;border-radius:10px;border:none;background:#e5b83b;color:#0b1324;font-weight:700;cursor:pointer;">
+    Enregistrer & appliquer les infos
+  </button>
+  <small id="settings-status" style="color:#f5c84c;"></small>
+</div>
                     <!-- 2) Real-time Registrations List -->
                     <div class="bg-navy-800/80 border border-gold-500/30 rounded-2xl p-5 sm:p-6">
                         <div class="flex items-center justify-between mb-4">
